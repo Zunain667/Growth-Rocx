@@ -1,0 +1,26 @@
+# Growth Rocx
+
+> Growth Rocx is a founder-led web design studio in Karnataka, India, run by Zunain. It builds fast, mobile-first websites, landing pages and e-commerce stores for local businesses and brands. Packages start at ₹7,999 and a website goes live in 2 to 3 days.
+
+## Key facts
+
+- Services: custom web design, high-converting landing pages, e-commerce and digital stores, SEO foundations, performance optimization, website growth and care
+- Pricing: Starter ₹7,999 (up to 4 pages, 2 revision rounds); Business ₹14,999 (up to 7 pages, 4 revision rounds); Custom from ₹19,999 (e-commerce, booking, larger or custom websites, scope agreed with the client)
+- Timeline: 2 to 3 days from kickoff to launch, once content is ready
+- Payment: 50% deposit to start, 50% after final review and live launch
+- Location: Karnataka, India. Works with clients across India and globally
+- Founder: Zunain
+- Contact: WhatsApp +91 7975379678, email growthrocx@gmail.com, Instagram @growth_rocx_
+
+## Pages
+
+- [Home and full details](https://growth-rocx-portfolio.netlify.app/): services, pricing, process, FAQ and contact form
+- [Pricing](https://growth-rocx-portfolio.netlify.app/#pricing): the three website packages
+- [FAQ](https://growth-rocx-portfolio.netlify.app/#faq): 16 answers on cost, timeline, SEO, WhatsApp, e-commerce, payment and revisions
+- [Contact](https://growth-rocx-portfolio.netlify.app/#contact): project enquiry form
+
+## Example projects
+
+- [New Classic Furniture](https://newclassicfurniture.in/): responsive website for a furniture showroom operating since 1990 (client project)
+- [AI Tech Computer Service](https://aitech-computer-service-manna-ekhelli.netlify.app/): computer repair and IT services website with WhatsApp enquiries (client project)
+- [Novahus](https://novahus-7.netlify.app/): e-commerce storefront (concept project)
