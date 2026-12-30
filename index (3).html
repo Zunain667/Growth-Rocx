@@ -5169,22 +5169,6 @@ nm.oninput=name;show();
         follower.classList.remove('hover-interactive', 'hover-view');
       });
     });
-
-    // Magnetic Button Physics
-    const magneticBtns = document.querySelectorAll('.btn-primary, .btn-whatsapp, .brand-icon');
-    magneticBtns.forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const btnCenterX = rect.left + rect.width / 2;
-        const btnCenterY = rect.top + rect.height / 2;
-        const deltaX = (e.clientX - btnCenterX) * 0.25;
-        const deltaY = (e.clientY - btnCenterY) * 0.25;
-        btn.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(1.03)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
-    });
   }
 
   // 2. 3D Card Tilt Physics
@@ -5819,7 +5803,7 @@ s.appendChild(b);setTimeout(function(){b.remove()},1500)},800)},{threshold:.4}).
         c.style.setProperty('--my', (py - r.top) + 'px');
       });
     }, { passive: true });
-    $('.btn').forEach(function (b) {
+    $('.btn, .brand-icon').forEach(function (b) {
       b.addEventListener('pointermove', function (e) {
         var r = b.getBoundingClientRect();
         b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + 'px';
