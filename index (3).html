@@ -1787,6 +1787,69 @@ a {
   box-shadow: 0 0 0 3px rgba(37, 99, 255, 0.2);
 }
 
+.form-input.is-invalid, .form-select.is-invalid, .form-textarea.is-invalid {
+  border-color: #FF5A5F;
+  box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.2);
+}
+
+.form-error-msg {
+  font-size: var(--fs-xs);
+  color: #FF8A8E;
+  min-height: 0;
+  line-height: 1.4;
+}
+
+.form-error-msg:empty {
+  display: none;
+}
+
+.form-status-panel {
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.form-status-panel:empty {
+  display: none;
+}
+
+.form-status-panel.is-error {
+  padding: 1rem 1.15rem;
+  background: rgba(255, 90, 95, 0.12);
+  border: 1px solid rgba(255, 90, 95, 0.45);
+  color: #FFE4E6;
+}
+
+.form-status-panel .recovery-title {
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.35rem;
+}
+
+.form-status-panel .recovery-desc {
+  color: #FFD6D9;
+  font-size: var(--fs-xs);
+  margin-bottom: 0.85rem;
+}
+
+.form-status-panel .recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.form-status-panel .recovery-actions .btn {
+  flex: 1 1 180px;
+  justify-content: center;
+  text-decoration: none;
+}
+
+#form-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .form-textarea {
   resize: vertical;
   min-height: 110px;
@@ -2973,9 +3036,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #5b
 .gp .pad{padding:16px 14px}.gp .h1{font-family:var(--ff);font-size:27px;line-height:1.1;margin-bottom:8px;overflow-wrap:anywhere}
 .gp .h2{font-family:var(--ff);font-size:19px;margin-bottom:10px}
 .gp .btn2{display:block;width:100%;margin-top:12px;padding:11px;border:0;border-radius:10px;background:var(--a);color:var(--on);font-weight:700}
+.gp .btn2:disabled{opacity:.65;cursor:not-allowed}
 .gp .sv{background:var(--soft);border-radius:12px;padding:11px 12px;margin-bottom:8px}.gp .sv summary{font-weight:700;cursor:pointer}.gp .sv div{padding-top:5px;opacity:.8}
 .gp .gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gp .gal figure{margin:0;border-radius:12px;overflow:hidden;background:var(--soft)}.gp .gal svg{display:block;width:100%;height:80px}.gp .gal figcaption{padding:6px 9px;font-weight:700;font-size:11px}
-.gp .sc .body input{margin-bottom:8px;padding:10px;font-size:12px;border-radius:9px;border-color:transparent}
+.gp .sc .body input{margin-bottom:4px;padding:10px;font-size:12px;border-radius:9px;border:1.5px solid transparent}
+.gp .sc .body input.is-invalid{border-color:#dc2626;box-shadow:0 0 0 2px rgba(220,38,38,.22)}
+.gp .gp-enq-field{margin-bottom:8px}
+.gp .gp-enq-label{display:block;font-size:11px;font-weight:700;margin-bottom:4px;color:var(--ink)}
+.gp .gp-field-error{display:block;margin-top:3px;padding:3px 7px;border-radius:6px;background:#fef2f2;color:#b91c1c;font-size:11px;font-weight:600;line-height:1.35}
+.gp .gp-field-error:empty{display:none}
+.gp .gp-status{margin-top:10px;font-size:11.5px;line-height:1.45}
+.gp .gp-status:empty{display:none}
+.gp .gp-status-ok{padding:10px;border-radius:10px;background:#ecfdf5;color:#065f46;border:1px solid #34d399;font-weight:600}
+.gp .gp-status-err{padding:10px;border-radius:10px;background:#fef2f2;color:#991b1b;border:1px solid #f87171}
+.gp .gp-status-err p{margin:0 0 8px;font-size:11.5px;line-height:1.4;color:#991b1b;font-weight:600}
+.gp .gp-recovery-btns{display:flex;flex-direction:column;gap:6px}
+.gp .gp-rec-btn{display:block;width:100%;text-align:center;padding:8px 10px;border-radius:8px;font-size:11.5px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.gp .gp-rec-retry{background:#111827;color:#fff}
+.gp .gp-rec-wa{background:#25d366;color:#06250f}
+.gp .gp-rec-mail{background:#fff;color:#111827;border:1px solid #d1d5db}
 .gp .fab{position:absolute;right:14px;bottom:18px;padding:10px 14px;border:0;border-radius:99px;background:#25d366;color:#06250f;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 @media(prefers-reduced-motion:reduce){.gp .sc{transition:none}}
 </style>
@@ -3434,20 +3513,68 @@ function show(){var t=N[k];
  body.innerHTML='<div class="art">'+svg(t.art,'0 0 264 170')+'</div><div class="pad"><div class="h1">'+t.h+'</div><div>'+t.d+'</div><button type="button" class="btn2" data-go="ct">'+t.c+'</button></div>'+
  '<div class="pad" data-s="sv"><div class="h2">What we offer</div>'+t.s.map(function(x,i){return '<details class="sv"'+(i?'':' open')+'><summary>'+x+'</summary><div>'+I[x]+'</div></details>'}).join('')+'</div>'+
  '<div class="pad" data-s="gl"><div class="h2">Gallery</div><div class="gal">'+t.g.map(function(x,i){return '<figure>'+svg(t.art,['20 40 130 100','110 20 130 100','40 60 160 110','130 60 130 100'][i])+'<figcaption>'+x+'</figcaption></figure>'}).join('')+'</div></div>'+
- '<div class="pad" data-s="ct"><div class="h2">Get in touch</div><input class="en" aria-label="Your name" placeholder="Your name"><input class="ep" aria-label="Phone number" inputmode="tel" placeholder="Phone number"><button type="button" class="btn2 send">Send enquiry</button><p style="margin-top:8px;font-size:11px">Goes to Growth Rocx so we can contact you.</p></div>'+
- '<div class="pad" style="background:var(--soft);text-align:center">© 2027 <span class="n"></span></div>';
+ '<div class="pad" data-s="ct"><div class="h2">Get in touch</div>'+
+ '<form class="gp-enq-form" name="preview-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>'+
+ '<input type="hidden" name="form-name" value="preview-enquiry">'+
+ '<div class="gp-enq-field"><label class="gp-enq-label" for="gp-en-name">Your name *</label><input id="gp-en-name" name="name" type="text" class="en" autocomplete="name" placeholder="Your name" required aria-describedby="gp-en-name-error"><span id="gp-en-name-error" class="gp-field-error"></span></div>'+
+ '<div class="gp-enq-field"><label class="gp-enq-label" for="gp-en-phone">Phone number *</label><input id="gp-en-phone" name="phone" type="tel" class="ep" inputmode="tel" autocomplete="tel" placeholder="10-digit phone number" required aria-describedby="gp-en-phone-error"><span id="gp-en-phone-error" class="gp-field-error"></span></div>'+
+ '<button type="submit" class="btn2 send">Send enquiry</button>'+
+ '<div class="gp-status" aria-live="polite" aria-atomic="true"></div>'+
+ '<p style="margin-top:8px;font-size:11px">Goes to Growth Rocx so we can contact you.</p></form></div>'+
+ '<div class="pad" style="background:var(--soft);text-align:center;padding-bottom:68px">© 2027 <span class="n"></span></div>';
  body.scrollTop=0;c=0;paint();name();
  btns('.ns',Object.keys(N),function(b,x){b.className='gp-n';b.textContent=x;b.setAttribute('aria-pressed',x===k)},function(x){k=x;show()})}
+function setPreviewFieldError(input,errEl,msg){
+ if(msg){input.classList.add('is-invalid');input.setAttribute('aria-invalid','true');errEl.textContent=msg}
+ else{input.classList.remove('is-invalid');input.removeAttribute('aria-invalid');errEl.textContent=''}
+}
 R.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.classList.contains('mb'))return q('.mn').classList.toggle('on');
- if(b.classList.contains('send'))send(b);
+ if(b.classList.contains('gp-rec-retry')){var f=q('.gp-enq-form');if(f)send(f);return}
  var g=b.dataset.go;if(g){q('.mn').classList.remove('on');var el=g==='top'?null:body.querySelector('[data-s="'+g+'"]');body.scrollTo({top:el?el.offsetTop:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
-function send(b){var n=q('.en').value.trim(),ph=q('.ep').value.trim();
- if(!n||ph.replace(/[^0-9]/g,'').length<10){b.textContent='Add your name and 10-digit number';return}
- b.disabled=true;b.textContent='Sending...';
- fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'preview-enquiry',name:n,phone:ph,business:nm.value.trim()||'Not given','business-type':k}).toString()})
- .then(function(r){if(!r.ok)throw 0;b.textContent='Sent. We will contact you.'})
- .catch(function(){b.disabled=false;b.textContent='Not sent. Try again'})}
+R.addEventListener('input',function(e){
+ if(e.target.id==='gp-en-name'){setPreviewFieldError(e.target,q('#gp-en-name-error'),'')}
+ else if(e.target.id==='gp-en-phone'){setPreviewFieldError(e.target,q('#gp-en-phone-error'),'')}
+});
+R.addEventListener('submit',function(e){
+ var f=e.target.closest('.gp-enq-form');if(!f)return;
+ e.preventDefault();send(f);
+});
+function send(f){
+ var b=f.querySelector('.send'),nEl=f.querySelector('.en'),phEl=f.querySelector('.ep'),
+  nErr=f.querySelector('#gp-en-name-error'),phErr=f.querySelector('#gp-en-phone-error'),
+  st=f.querySelector('.gp-status');
+ if(!b||b.disabled)return;
+ var n=nEl.value.trim(),ph=phEl.value.trim(),digits=ph.replace(/[^0-9]/g,'');
+ var firstInvalid=null;
+ if(!n){setPreviewFieldError(nEl,nErr,'Please enter your name.');firstInvalid=firstInvalid||nEl}
+ else{setPreviewFieldError(nEl,nErr,'')}
+ if(digits.length<10){setPreviewFieldError(phEl,phErr,'Please enter a valid 10-digit phone number.');firstInvalid=firstInvalid||phEl}
+ else{setPreviewFieldError(phEl,phErr,'')}
+ if(firstInvalid){
+  st.innerHTML='<div class="gp-status-err"><p style="margin:0">Please fix the highlighted fields above.</p></div>';
+  firstInvalid.focus();return;
+ }
+ var biz=nm.value.trim()||'Not given';
+ var waMsg='Hi Growth Rocx, I tried the website preview and would like a website like this.\nName: '+n+'\nPhone: '+ph+'\nBusiness: '+biz+' ('+k+')';
+ var whatsappUrl='https://wa.me/917975379678?text='+encodeURIComponent(waMsg);
+ var mailtoUrl='mailto:growthrocx@gmail.com?subject='+encodeURIComponent('Website Preview Enquiry: '+n)+'&body='+encodeURIComponent(waMsg);
+ var origLabel=b.textContent;
+ b.disabled=true;b.setAttribute('aria-busy','true');b.textContent='Sending...';
+ st.innerHTML='';
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'preview-enquiry',name:n,phone:ph,business:biz,'business-type':k}).toString()})
+ .then(function(r){
+  if(!r.ok)throw new Error(r.status);
+  st.innerHTML='<div class="gp-status-ok">Enquiry sent! We will contact you shortly.</div>';
+  f.reset();
+ })
+ .catch(function(){
+  st.innerHTML='<div class="gp-status-err"><p>Could not send right now. Your details are saved above—retry or contact us directly:</p><div class="gp-recovery-btns"><button type="button" class="gp-rec-btn gp-rec-retry">Retry sending</button><a class="gp-rec-btn gp-rec-wa" target="_blank" rel="noopener noreferrer" href="'+whatsappUrl+'">Send via WhatsApp</a><a class="gp-rec-btn gp-rec-mail" href="'+mailtoUrl+'">Send via Email</a></div></div>';
+ })
+ .finally(function(){
+  b.disabled=false;b.removeAttribute('aria-busy');b.textContent=origLabel;
+ });
+}
 nm.oninput=name;show();
 })();
 </script>
@@ -4174,7 +4301,7 @@ nm.oninput=name;show();
             <div class="contact-form-wrap glass-card">
               <!-- Hidden iframe to allow instant seamless POST submission without redirects or CORS blocks -->
 
-              <form id="project-inquiry-form" class="project-form" name="project-inquiry" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field">
+              <form id="project-inquiry-form" class="project-form" name="project-inquiry" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field" novalidate>
                 <input type="hidden" name="form-name" value="project-inquiry">
                 <p hidden><input name="bot-field" tabindex="-1" autocomplete="off"></p>
                 <!-- FormSubmit Configuration Fields -->
@@ -4183,7 +4310,8 @@ nm.oninput=name;show();
                 <div class="form-row-2">
                   <div class="form-group">
                     <label for="input-name" class="form-label">Your Name *</label>
-                    <input type="text" id="input-name" name="Client Name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                    <input type="text" id="input-name" name="Client Name" class="form-input" placeholder="e.g. Rahul Sharma" required aria-describedby="error-input-name">
+                    <span id="error-input-name" class="form-error-msg"></span>
                   </div>
                   <div class="form-group">
                     <label for="input-business" class="form-label">Business Name</label>
@@ -4194,11 +4322,13 @@ nm.oninput=name;show();
                 <div class="form-row-2">
                   <div class="form-group">
                     <label for="input-phone" class="form-label">WhatsApp / Phone Number *</label>
-                    <input type="tel" id="input-phone" name="Phone Number" class="form-input" placeholder="+91 98765 43210" required>
+                    <input type="tel" id="input-phone" name="Phone Number" class="form-input" placeholder="+91 98765 43210" required aria-describedby="error-input-phone">
+                    <span id="error-input-phone" class="form-error-msg"></span>
                   </div>
                   <div class="form-group">
                     <label for="input-email" class="form-label">Email Address *</label>
-                    <input type="email" id="input-email" name="email" class="form-input" placeholder="rahul@example.com" required>
+                    <input type="email" id="input-email" name="email" class="form-input" placeholder="rahul@example.com" required aria-describedby="error-input-email">
+                    <span id="error-input-email" class="form-error-msg"></span>
                   </div>
                 </div>
 
@@ -4230,8 +4360,11 @@ nm.oninput=name;show();
 
                 <div class="form-group">
                   <label for="input-details" class="form-label">Project Details & Goals *</label>
-                  <textarea id="input-details" name="Project Details" class="form-textarea" placeholder="Tell us about what you want to achieve with your new website..." required></textarea>
+                  <textarea id="input-details" name="Project Details" class="form-textarea" placeholder="Tell us about what you want to achieve with your new website..." required aria-describedby="error-input-details"></textarea>
+                  <span id="error-input-details" class="form-error-msg"></span>
                 </div>
+
+                <div id="project-form-status" class="form-status-panel" aria-live="polite" aria-atomic="true"></div>
 
                 <button type="submit" id="form-submit-btn" class="btn btn-primary btn-lg" style="width: 100%;">
                   <span>SUBMIT PROJECT BRIEF</span>
@@ -5270,9 +5403,47 @@ nm.oninput=name;show();
     const successState = document.getElementById('form-success-container');
     const submitBtn = document.getElementById('form-submit-btn');
     const resetBtn = document.getElementById('reset-form-btn');
+    const statusPanel = document.getElementById('project-form-status');
     if (!form || !successState) return;
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const validatedFields = [
+      { input: form.querySelector('#input-name'), error: document.getElementById('error-input-name') },
+      { input: form.querySelector('#input-phone'), error: document.getElementById('error-input-phone') },
+      { input: form.querySelector('#input-email'), error: document.getElementById('error-input-email') },
+      { input: form.querySelector('#input-details'), error: document.getElementById('error-input-details') }
+    ];
+
+    function setFieldError(inputEl, errorEl, message) {
+      if (!inputEl || !errorEl) return;
+      if (message) {
+        inputEl.classList.add('is-invalid');
+        inputEl.setAttribute('aria-invalid', 'true');
+        errorEl.textContent = message;
+      } else {
+        inputEl.classList.remove('is-invalid');
+        inputEl.removeAttribute('aria-invalid');
+        errorEl.textContent = '';
+      }
+    }
+
+    function clearStatusPanel() {
+      if (!statusPanel) return;
+      statusPanel.className = 'form-status-panel';
+      statusPanel.innerHTML = '';
+    }
+
+    validatedFields.forEach(({ input, error }) => {
+      if (!input) return;
+      input.addEventListener('input', () => {
+        setFieldError(input, error, '');
+      });
+    });
+
     form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (submitBtn && submitBtn.disabled) return;
+
       const nameInput = form.querySelector('#input-name');
       const businessInput = form.querySelector('#input-business');
       const phoneInput = form.querySelector('#input-phone');
@@ -5280,7 +5451,6 @@ nm.oninput=name;show();
       const businessTypeSelect = form.querySelector('#input-business-type');
       const budgetSelect = form.querySelector('#input-budget');
       const detailsInput = form.querySelector('#input-details');
-      e.preventDefault();
 
       const name = (nameInput ? nameInput.value : '').trim();
       const business = (businessInput ? businessInput.value : '').trim();
@@ -5290,11 +5460,45 @@ nm.oninput=name;show();
       const budget = budgetSelect ? budgetSelect.value : 'Standard Plan (₹14,999)';
       const details = (detailsInput ? detailsInput.value : '').trim();
 
-      if (!name || !phone || !email || !details) {
-        e.preventDefault();
-        alert('Please complete your Name, Phone Number, Email Address, and Project Details.');
+      let firstInvalid = null;
+      if (!name) {
+        setFieldError(nameInput, document.getElementById('error-input-name'), 'Please enter your name.');
+        firstInvalid = firstInvalid || nameInput;
+      } else {
+        setFieldError(nameInput, document.getElementById('error-input-name'), '');
+      }
+
+      if (phone.replace(/\D/g, '').length < 10) {
+        setFieldError(phoneInput, document.getElementById('error-input-phone'), 'Please enter a valid 10-digit phone or WhatsApp number.');
+        firstInvalid = firstInvalid || phoneInput;
+      } else {
+        setFieldError(phoneInput, document.getElementById('error-input-phone'), '');
+      }
+
+      if (!email || !emailRegex.test(email)) {
+        setFieldError(emailInput, document.getElementById('error-input-email'), 'Please enter a valid email address.');
+        firstInvalid = firstInvalid || emailInput;
+      } else {
+        setFieldError(emailInput, document.getElementById('error-input-email'), '');
+      }
+
+      if (!details) {
+        setFieldError(detailsInput, document.getElementById('error-input-details'), 'Please tell us a bit about your project details and goals.');
+        firstInvalid = firstInvalid || detailsInput;
+      } else {
+        setFieldError(detailsInput, document.getElementById('error-input-details'), '');
+      }
+
+      if (firstInvalid) {
+        if (statusPanel) {
+          statusPanel.className = 'form-status-panel is-error';
+          statusPanel.innerHTML = '<div class="recovery-title">Please fix the highlighted fields above.</div>';
+        }
+        firstInvalid.focus();
         return;
       }
+
+      clearStatusPanel();
 
       // Update dynamic hidden subject for email
       const hiddenSubject = document.getElementById('hidden_form_subject');
@@ -5305,6 +5509,8 @@ nm.oninput=name;show();
       // Prepare UI loading state
       const label = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
         submitBtn.innerHTML = '<span>SENDING...</span>';
         submitBtn.style.opacity = '0.7';
       }
@@ -5340,17 +5546,36 @@ ${details}`);
         const emailBtn = document.getElementById('success-email-btn');
         if (emailBtn) emailBtn.href = mailtoUrl;
       }).catch(function () {
-        if (submitBtn) { submitBtn.innerHTML = label; submitBtn.style.opacity = '1'; }
-        alert('Your brief could not be sent. Please try again or message us on WhatsApp.');
+        if (statusPanel) {
+          statusPanel.className = 'form-status-panel is-error';
+          statusPanel.innerHTML =
+            '<div class="recovery-title">Connection issue — your brief was not lost.</div>' +
+            '<p class="recovery-desc">Your details are still saved in the form above. You can try submitting again or send your prefilled brief directly in one click:</p>' +
+            '<div class="recovery-actions">' +
+              '<a href="' + whatsappUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Send via WhatsApp</a>' +
+              '<a href="' + mailtoUrl + '" class="btn btn-secondary btn-sm">Send via Email</a>' +
+            '</div>';
+        }
+      }).finally(function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+          submitBtn.innerHTML = label;
+          submitBtn.style.opacity = '1';
+        }
       });
     });
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         form.reset();
+        validatedFields.forEach(({ input, error }) => setFieldError(input, error, ''));
+        clearStatusPanel();
         form.style.display = 'flex';
         successState.classList.remove('active');
         if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
           submitBtn.innerHTML = '<span>SUBMIT PROJECT BRIEF</span><svg class="btn-icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
           submitBtn.style.opacity = '1';
         }
