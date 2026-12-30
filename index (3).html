@@ -1742,10 +1742,12 @@ a {
 }
 
 .contact-form-wrap {
+  position: relative;
   padding: 3rem;
 }
 
 .project-form {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -1785,6 +1787,76 @@ a {
   outline: none;
   border-color: var(--accent-blue);
   box-shadow: 0 0 0 3px rgba(37, 99, 255, 0.2);
+}
+
+.form-input[aria-invalid="true"],
+.form-select[aria-invalid="true"],
+.form-textarea[aria-invalid="true"] {
+  border-color: #FF5C5C;
+  box-shadow: 0 0 0 3px rgba(255, 92, 92, 0.2);
+}
+
+.form-input[aria-invalid="true"]:focus,
+.form-select[aria-invalid="true"]:focus,
+.form-textarea[aria-invalid="true"]:focus {
+  border-color: #FF7A7A;
+  box-shadow: 0 0 0 3px rgba(255, 92, 92, 0.35);
+}
+
+.form-error-summary {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 77, 77, 0.14);
+  border: 1px solid rgba(255, 107, 107, 0.55);
+  color: #FFB4B4;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.form-error-summary:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.form-field-error {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: #FF9494;
+}
+
+.form-field-error:empty {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#form-submit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.form-success-heading:focus {
+  outline: 2px solid #5b8cff;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .form-textarea {
@@ -4172,18 +4244,23 @@ nm.oninput=name;show();
 
             <!-- Interactive Project Inquiry Form -->
             <div class="contact-form-wrap glass-card">
+              <!-- Persistent live status region for assistive technologies -->
+              <div id="form-live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
               <!-- Hidden iframe to allow instant seamless POST submission without redirects or CORS blocks -->
 
-              <form id="project-inquiry-form" class="project-form" name="project-inquiry" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field">
+              <form id="project-inquiry-form" class="project-form" name="project-inquiry" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field" novalidate>
                 <input type="hidden" name="form-name" value="project-inquiry">
                 <p hidden><input name="bot-field" tabindex="-1" autocomplete="off"></p>
                 <!-- FormSubmit Configuration Fields -->
                 <input type="hidden" name="subject" id="hidden_form_subject" value="⚡ New Project Inquiry — Growth Rocx">
 
+                <div id="form-error-summary" class="form-error-summary" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
                 <div class="form-row-2">
                   <div class="form-group">
                     <label for="input-name" class="form-label">Your Name *</label>
-                    <input type="text" id="input-name" name="Client Name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                    <input type="text" id="input-name" name="Client Name" class="form-input" placeholder="e.g. Rahul Sharma" aria-describedby="error-name" required>
+                    <p id="error-name" class="form-field-error"></p>
                   </div>
                   <div class="form-group">
                     <label for="input-business" class="form-label">Business Name</label>
@@ -4194,11 +4271,13 @@ nm.oninput=name;show();
                 <div class="form-row-2">
                   <div class="form-group">
                     <label for="input-phone" class="form-label">WhatsApp / Phone Number *</label>
-                    <input type="tel" id="input-phone" name="Phone Number" class="form-input" placeholder="+91 98765 43210" required>
+                    <input type="tel" id="input-phone" name="Phone Number" class="form-input" placeholder="+91 98765 43210" aria-describedby="error-phone" required>
+                    <p id="error-phone" class="form-field-error"></p>
                   </div>
                   <div class="form-group">
                     <label for="input-email" class="form-label">Email Address *</label>
-                    <input type="email" id="input-email" name="email" class="form-input" placeholder="rahul@example.com" required>
+                    <input type="email" id="input-email" name="email" class="form-input" placeholder="rahul@example.com" aria-describedby="error-email" required>
+                    <p id="error-email" class="form-field-error"></p>
                   </div>
                 </div>
 
@@ -4230,7 +4309,8 @@ nm.oninput=name;show();
 
                 <div class="form-group">
                   <label for="input-details" class="form-label">Project Details & Goals *</label>
-                  <textarea id="input-details" name="Project Details" class="form-textarea" placeholder="Tell us about what you want to achieve with your new website..." required></textarea>
+                  <textarea id="input-details" name="Project Details" class="form-textarea" placeholder="Tell us about what you want to achieve with your new website..." aria-describedby="error-details" required></textarea>
+                  <p id="error-details" class="form-field-error"></p>
                 </div>
 
                 <button type="submit" id="form-submit-btn" class="btn btn-primary btn-lg" style="width: 100%;">
@@ -4247,7 +4327,7 @@ nm.oninput=name;show();
                 <div class="success-icon">
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </div>
-                <h3 style="font-size: var(--fs-xl); text-transform: uppercase;">PROJECT BRIEF SUBMITTED</h3>
+                <h3 id="form-success-heading" class="form-success-heading" tabindex="-1" style="font-size: var(--fs-xl); text-transform: uppercase;">PROJECT BRIEF SUBMITTED</h3>
                 <p style="color: var(--text-muted); max-width: 440px;">
                   Your project inquiry has been sent to <strong>Growth Rocx</strong>.
                 </p>
@@ -5268,19 +5348,99 @@ nm.oninput=name;show();
   function initContactForm() {
     const form = document.getElementById('project-inquiry-form');
     const successState = document.getElementById('form-success-container');
+    const successHeading = document.getElementById('form-success-heading');
     const submitBtn = document.getElementById('form-submit-btn');
     const resetBtn = document.getElementById('reset-form-btn');
+    const errorSummary = document.getElementById('form-error-summary');
+    const liveStatus = document.getElementById('form-live-status');
     if (!form || !successState) return;
 
+    const nameInput = form.querySelector('#input-name');
+    const businessInput = form.querySelector('#input-business');
+    const phoneInput = form.querySelector('#input-phone');
+    const emailInput = form.querySelector('#input-email');
+    const businessTypeSelect = form.querySelector('#input-business-type');
+    const budgetSelect = form.querySelector('#input-budget');
+    const detailsInput = form.querySelector('#input-details');
+    const defaultSubmitHtml = submitBtn ? submitBtn.innerHTML : '';
+
+    const requiredFields = [
+      {
+        input: nameInput,
+        errorEl: document.getElementById('error-name'),
+        label: 'Your Name',
+        requiredMsg: 'Please enter your name.'
+      },
+      {
+        input: phoneInput,
+        errorEl: document.getElementById('error-phone'),
+        label: 'WhatsApp / Phone Number',
+        requiredMsg: 'Please enter your WhatsApp or phone number.'
+      },
+      {
+        input: emailInput,
+        errorEl: document.getElementById('error-email'),
+        label: 'Email Address',
+        requiredMsg: 'Please enter your email address.',
+        invalidEmailMsg: 'Please enter a valid email address (for example, name@example.com).'
+      },
+      {
+        input: detailsInput,
+        errorEl: document.getElementById('error-details'),
+        label: 'Project Details & Goals',
+        requiredMsg: 'Please enter your project details and goals.'
+      }
+    ];
+
+    function setLiveMessage(el, message) {
+      if (!el) return;
+      if (!message) {
+        el.textContent = '';
+        return;
+      }
+      if (el.textContent === message) {
+        el.textContent = '';
+        window.requestAnimationFrame(() => {
+          el.textContent = message;
+        });
+      } else {
+        el.textContent = message;
+      }
+    }
+
+    function setFieldError(field, message) {
+      if (field.input) field.input.setAttribute('aria-invalid', 'true');
+      if (field.errorEl) field.errorEl.textContent = message;
+    }
+
+    function clearFieldError(field) {
+      if (field.input) field.input.removeAttribute('aria-invalid');
+      if (field.errorEl) field.errorEl.textContent = '';
+    }
+
+    function clearAllErrors() {
+      requiredFields.forEach(clearFieldError);
+      setLiveMessage(errorSummary, '');
+    }
+
+    requiredFields.forEach(field => {
+      if (!field.input) return;
+      field.input.addEventListener('input', () => {
+        if (field.input.getAttribute('aria-invalid') === 'true') {
+          clearFieldError(field);
+        }
+        const hasRemainingErrors = requiredFields.some(
+          item => item.input && item.input.getAttribute('aria-invalid') === 'true'
+        );
+        if (!hasRemainingErrors && errorSummary && errorSummary.textContent) {
+          setLiveMessage(errorSummary, '');
+        }
+      });
+    });
+
     form.addEventListener('submit', function (e) {
-      const nameInput = form.querySelector('#input-name');
-      const businessInput = form.querySelector('#input-business');
-      const phoneInput = form.querySelector('#input-phone');
-      const emailInput = form.querySelector('#input-email');
-      const businessTypeSelect = form.querySelector('#input-business-type');
-      const budgetSelect = form.querySelector('#input-budget');
-      const detailsInput = form.querySelector('#input-details');
       e.preventDefault();
+      if (submitBtn && submitBtn.disabled) return;
 
       const name = (nameInput ? nameInput.value : '').trim();
       const business = (businessInput ? businessInput.value : '').trim();
@@ -5290,11 +5450,31 @@ nm.oninput=name;show();
       const budget = budgetSelect ? budgetSelect.value : 'Standard Plan (₹14,999)';
       const details = (detailsInput ? detailsInput.value : '').trim();
 
-      if (!name || !phone || !email || !details) {
-        e.preventDefault();
-        alert('Please complete your Name, Phone Number, Email Address, and Project Details.');
+      const invalidFields = [];
+      requiredFields.forEach(field => {
+        const value = field.input ? field.input.value.trim() : '';
+        if (!value) {
+          setFieldError(field, field.requiredMsg);
+          invalidFields.push(field);
+        } else if (field.input === emailInput && emailInput.validity && emailInput.validity.typeMismatch) {
+          setFieldError(field, field.invalidEmailMsg);
+          invalidFields.push(field);
+        } else {
+          clearFieldError(field);
+        }
+      });
+
+      if (invalidFields.length > 0) {
+        const fieldNames = invalidFields.map(field => field.label).join(', ');
+        const summaryText = invalidFields.length === 1
+          ? `Please check the ${fieldNames} field below before submitting.`
+          : `Please check the ${invalidFields.length} required fields below before submitting: ${fieldNames}.`;
+        setLiveMessage(errorSummary, summaryText);
+        if (invalidFields[0].input) invalidFields[0].input.focus();
         return;
       }
+
+      setLiveMessage(errorSummary, '');
 
       // Update dynamic hidden subject for email
       const hiddenSubject = document.getElementById('hidden_form_subject');
@@ -5303,11 +5483,14 @@ nm.oninput=name;show();
       }
 
       // Prepare UI loading state
-      const label = submitBtn ? submitBtn.innerHTML : '';
+      form.setAttribute('aria-busy', 'true');
       if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
         submitBtn.innerHTML = '<span>SENDING...</span>';
         submitBtn.style.opacity = '0.7';
       }
+      setLiveMessage(liveStatus, 'Sending your project inquiry...');
 
       // 1. Build instant WhatsApp message link
       const whatsappMsg = `Hi Growth Rocx, I'm interested in building a website for my business.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Business:* ${encodeURIComponent(business || 'N/A')}%0A*Type:* ${encodeURIComponent(businessType)}%0A*Selected Plan / Budget:* ${encodeURIComponent(budget)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Email:* ${encodeURIComponent(email)}%0A*Details:* ${encodeURIComponent(details)}`;
@@ -5333,27 +5516,46 @@ ${details}`);
         body: new URLSearchParams(new FormData(form)).toString()
       }).then(function (res) {
         if (!res.ok) throw new Error(res.status);
+        form.setAttribute('aria-busy', 'false');
+        if (submitBtn) {
+          submitBtn.setAttribute('aria-busy', 'false');
+        }
         form.style.display = 'none';
         successState.classList.add('active');
         const waBtn = document.getElementById('success-whatsapp-btn');
         if (waBtn) waBtn.href = whatsappUrl;
         const emailBtn = document.getElementById('success-email-btn');
         if (emailBtn) emailBtn.href = mailtoUrl;
+        setLiveMessage(liveStatus, 'Project brief submitted. Your project inquiry has been sent to Growth Rocx.');
+        if (successHeading) successHeading.focus();
       }).catch(function () {
-        if (submitBtn) { submitBtn.innerHTML = label; submitBtn.style.opacity = '1'; }
-        alert('Your brief could not be sent. Please try again or message us on WhatsApp.');
+        form.setAttribute('aria-busy', 'false');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.setAttribute('aria-busy', 'false');
+          submitBtn.innerHTML = defaultSubmitHtml;
+          submitBtn.style.opacity = '1';
+        }
+        setLiveMessage(liveStatus, '');
+        setLiveMessage(errorSummary, 'Your brief could not be sent. Please try again or message us on WhatsApp.');
       });
     });
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         form.reset();
+        clearAllErrors();
+        setLiveMessage(liveStatus, '');
+        form.setAttribute('aria-busy', 'false');
         form.style.display = 'flex';
         successState.classList.remove('active');
         if (submitBtn) {
-          submitBtn.innerHTML = '<span>SUBMIT PROJECT BRIEF</span><svg class="btn-icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+          submitBtn.disabled = false;
+          submitBtn.setAttribute('aria-busy', 'false');
+          submitBtn.innerHTML = defaultSubmitHtml;
           submitBtn.style.opacity = '1';
         }
+        if (nameInput) nameInput.focus();
       });
     }
   }
