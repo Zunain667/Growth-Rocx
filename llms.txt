@@ -15,9 +15,11 @@
 ## Pages
 
 - [Home and full details](https://growth-rocx-portfolio.netlify.app/): services, pricing, process, FAQ and contact form
-- [Pricing](https://growth-rocx-portfolio.netlify.app/#pricing): the three website packages
-- [FAQ](https://growth-rocx-portfolio.netlify.app/#faq): 16 answers on cost, timeline, SEO, WhatsApp, e-commerce, payment and revisions
-- [Contact](https://growth-rocx-portfolio.netlify.app/#contact): project enquiry form
+- [Pricing](https://growth-rocx-portfolio.netlify.app/#pricing): the three website packages (INR and USD)
+- [FAQ](https://growth-rocx-portfolio.netlify.app/#faq): 13 answers on cost, timeline, SEO, WhatsApp, e-commerce, payment, refunds and revisions
+- [Contact](https://growth-rocx-portfolio.netlify.app/#contact): project enquiry form and discovery call booking
+- [Privacy Policy](https://growth-rocx-portfolio.netlify.app/privacy.html): data collection and protection practices
+- [Terms & Conditions](https://growth-rocx-portfolio.netlify.app/terms.html): 50% deposit, revisions, cancellation and refund terms
 
 ## Example projects
 
