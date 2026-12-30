@@ -2449,6 +2449,235 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .contact-direct-card, .contact-direct-card * { overflow-wrap: anywhere; min-width: 0; }
 }
 
+/* ==========================================================================
+   INLINE CALENDAR BOOKING TABS & DIRECT BOOKING CTAS
+   ========================================================================== */
+.contact-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.375rem;
+  border-radius: var(--radius-md);
+  background: rgba(8, 9, 11, 0.72);
+  border: 1px solid var(--border-glass);
+  margin-bottom: 1.5rem;
+}
+
+.contact-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: calc(var(--radius-md) - 4px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  text-align: center;
+}
+
+.contact-tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.contact-tab-btn[aria-selected="true"] {
+  background: var(--accent-blue);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 20px rgba(37, 99, 255, 0.38);
+}
+
+.contact-tab-btn:focus-visible,
+.contact-tabpanel:focus-visible,
+.booking-fallback .btn:focus-visible,
+.pricing-card-actions .btn:focus-visible,
+.nav-actions .btn:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.contact-tabpanel {
+  outline: none;
+}
+
+.contact-tabpanel[hidden] {
+  display: none !important;
+}
+
+.booking-widget-shell {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: rgba(8, 9, 11, 0.62);
+  border: 1px solid var(--border-glass);
+  overflow: hidden;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: rgba(11, 13, 18, 0.92);
+  z-index: 2;
+  transition: opacity 0.3s ease;
+}
+
+.booking-loading.hidden {
+  display: none;
+}
+
+.booking-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(37, 99, 255, 0.22);
+  border-top-color: var(--accent-blue);
+  animation: booking-spin 0.85s linear infinite;
+}
+
+@keyframes booking-spin {
+  to { transform: rotate(360deg); }
+}
+
+.booking-embed-mount {
+  width: 100%;
+  min-height: 620px;
+  flex: 1 1 auto;
+}
+
+.booking-embed-mount iframe {
+  width: 100% !important;
+  min-height: 620px;
+  border: 0;
+  display: block;
+}
+
+.booking-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.15rem;
+  padding: 2.5rem 1.75rem;
+  min-height: 420px;
+}
+
+.booking-fallback.active {
+  display: flex;
+}
+
+.booking-fallback-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(37, 99, 255, 0.14);
+  border: 1px solid rgba(37, 99, 255, 0.35);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.booking-fallback-actions {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.booking-fallback-actions .btn {
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.booking-footer-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.85rem;
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.booking-footer-hint a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.booking-footer-hint a:hover {
+  color: #FFFFFF;
+}
+
+.pricing-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.btn-booking-subtle {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  font-size: var(--fs-xs);
+  background: rgba(37, 99, 255, 0.08);
+  border-color: rgba(37, 99, 255, 0.28);
+  color: var(--text-primary);
+}
+
+.btn-booking-subtle:hover {
+  background: rgba(37, 99, 255, 0.18);
+  border-color: rgba(37, 99, 255, 0.55);
+}
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .nav-links { gap: 1.25rem; }
+  .nav-actions { gap: 0.5rem; }
+  .nav-actions .btn-sm { padding: 0.55rem 0.95rem; font-size: var(--fs-xs); }
+}
+
+@media (max-width: 600px) {
+  .contact-tabs { gap: 0.35rem; padding: 0.3rem; }
+  .contact-tab-btn {
+    padding: 0.7rem 0.5rem;
+    font-size: var(--fs-xs);
+    gap: 0.35rem;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .booking-widget-shell,
+  .booking-embed-mount,
+  .booking-embed-mount iframe {
+    min-height: 560px;
+  }
+  .booking-fallback {
+    padding: 1.75rem 1rem;
+    min-height: 360px;
+  }
+}
+
 html { scroll-padding-top: 5.5rem; }
 </style>
 
@@ -3081,6 +3310,10 @@ background:linear-gradient(#181B21,#181B21) padding-box,linear-gradient(var(--nm
     </nav>
 
     <div class="nav-actions">
+      <a href="#contact" class="btn btn-secondary btn-sm" data-booking-cta="header">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>Book a Call</span>
+      </a>
       <a href="#contact" class="btn btn-primary btn-sm">
         <span>Start a Project</span>
         <svg class="btn-icon-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -3102,7 +3335,8 @@ background:linear-gradient(#181B21,#181B21) padding-box,linear-gradient(var(--nm
       <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
     </ul>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <a href="#contact" class="btn btn-primary btn-lg" style="width: 100%;">Start a Project</a>
+      <a href="#contact" class="btn btn-primary btn-lg" data-booking-cta="mobile-menu" style="width: 100%;">Book a Call</a>
+      <a href="#contact" class="btn btn-secondary btn-lg" style="width: 100%;">Start a Project</a>
       <a href="https://wa.me/917975379678?text=Hi%20Growth%20Rocx%2C%20I%E2%80%99m%20interested%20in%20building%20a%20website%20for%20my%20business.%20I%E2%80%99d%20like%20to%20discuss%20my%20project." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" style="width: 100%;">WhatsApp Growth Rocx</a>
     </div>
   </div>
@@ -3134,9 +3368,13 @@ background:linear-gradient(#181B21,#181B21) padding-box,linear-gradient(var(--nm
               </p>
 
               <div class="hero-cta-group">
-                <a href="#contact" class="btn btn-primary btn-lg">
-                  <span>START YOUR PROJECT</span>
+                <a href="#contact" class="btn btn-primary btn-lg" data-booking-cta="hero">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  <span>BOOK A CALL</span>
                   <svg class="btn-icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <a href="#contact" class="btn btn-secondary btn-lg">
+                  <span>START YOUR PROJECT</span>
                 </a>
                 <a href="#pricing" class="btn btn-secondary btn-lg">
                   <span>VIEW OUR WORK</span>
@@ -3903,7 +4141,7 @@ nm.oninput=name;show();
             </h2>
           </div>
 
-          <div class="pricing-grid"><div class="pricing-card glass-card "><div><div class="pricing-header"><span class="pricing-tier" style="color:currentColor">STARTER</span><div class="pricing-price"><span class="price-now">₹7,999</span></div><p style="font-size:var(--fs-sm);">For local businesses getting a professional online presence.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Up to 4 pages</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Mobile-responsive design</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Contact &amp; WhatsApp integration</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Basic SEO setup</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> 2 revision rounds</li></ul></div><a href="https://wa.me/917975379678?text=Hi%20Growth%20Rocx%2C%20I%27d%20like%20the%20Starter%20package%20(November%20Offer)." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">Select Starter</a></div><div class="pricing-card glass-card popular"><div class="popular-badge"><span>★ MOST POPULAR</span></div><div><div class="pricing-header"><span class="pricing-tier" style="color:var(--accent-blue)">BUSINESS</span><div class="pricing-price"><span class="price-now">₹14,999</span></div><p style="font-size:var(--fs-sm);">For established businesses that want a custom, lead-focused site.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Up to 7 pages</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom design &amp; interactions</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Local SEO foundations</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Lead-generation-focused structure</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> 4 revision rounds</li></ul></div><a href="https://wa.me/917975379678?text=Hi%20Growth%20Rocx%2C%20I%27d%20like%20the%20Business%20package%20(November%20Offer)." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">Select Business</a></div><div class="pricing-card glass-card "><div><div class="pricing-header"><span class="pricing-tier" style="color:var(--accent-orange)">CUSTOM</span><div class="pricing-price"><span class="price-now">₹19,999+</span></div><p style="font-size:var(--fs-sm);">Starting from — e-commerce, booking, larger or custom requirements.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Scope agreed with you</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> E-commerce or booking functionality</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Larger websites</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Advanced features on request</li></ul></div><a href="https://wa.me/917975379678?text=Hi%20Growth%20Rocx%2C%20I%27d%20like%20the%20Custom%20package%20(November%20Offer)." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">Request a Custom Quote</a></div></div></div>
+          <div class="pricing-grid"><div class="pricing-card glass-card "><div><div class="pricing-header"><span class="pricing-tier" style="color:currentColor">STARTER</span><div class="pricing-price"><span class="price-now">₹7,999</span></div><p style="font-size:var(--fs-sm);">For local businesses getting a professional online presence.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Up to 4 pages</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Mobile-responsive design</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Contact &amp; WhatsApp integration</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Basic SEO setup</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> 2 revision rounds</li></ul></div><div class="pricing-card-actions"><a href="https://wa.me/917975379678?text=Hi%20Growth%20Rocx%2C%20I%27d%20like%20the%20Starter%20package%20(November%20Offer)." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">Select Starter</a><a href="#contact" class="btn btn-secondary btn-booking-subtle" data-booking-cta="pricing-starter">Book a Call</a></div></div><div class="pricing-card glass-card popular"><div class="popular-badge"><span>★ MOST POPULAR</span></div><div><div class="pricing-header"><span class="pricing-tier" style="color:var(--accent-blue)">BUSINESS</span><div class="pricing-price"><span class="price-now">₹14,999</span></div><p style="font-size:var(--fs-sm);">For established businesses that want a custom, lead-focused site.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Up to 7 pages</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom design &amp; interactions</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Local SEO foundations</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Lead-generation-focused structure</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> 4 revision rounds</li></ul></div><div class="pricing-card-actions"><a href="https://wa.me/917975379678?text=Hi%20Growth%20Rocx%2C%20I%27d%20like%20the%20Business%20package%20(November%20Offer)." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">Select Business</a><a href="#contact" class="btn btn-secondary btn-booking-subtle" data-booking-cta="pricing-business">Book a Call</a></div></div><div class="pricing-card glass-card "><div><div class="pricing-header"><span class="pricing-tier" style="color:var(--accent-orange)">CUSTOM</span><div class="pricing-price"><span class="price-now">₹19,999+</span></div><p style="font-size:var(--fs-sm);">Starting from — e-commerce, booking, larger or custom requirements.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Scope agreed with you</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> E-commerce or booking functionality</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Larger websites</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Advanced features on request</li></ul></div><div class="pricing-card-actions"><a href="https://wa.me/917975379678?text=Hi%20Growth%20Rocx%2C%20I%27d%20like%20the%20Custom%20package%20(November%20Offer)." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">Request a Custom Quote</a><a href="#contact" class="btn btn-secondary btn-booking-subtle" data-booking-cta="pricing-custom">Book a Call</a></div></div></div></div>
       </section>
 
       <!-- ==========================================================================
@@ -4134,7 +4372,7 @@ nm.oninput=name;show();
                 READY TO BUILD<br>SOMETHING BETTER?
               </h2>
               <p>
-                Tell me what you’re building. Submitting this form sends all details directly to <strong>Growth Rocx</strong> for instant founder review.
+                Book a 15-minute discovery call directly or share your written project brief with <strong>Growth Rocx</strong> for instant founder review.
               </p>
 
               <div style="flex-direction: column; gap: 1rem; margin-top: 1rem; display: flex;">
@@ -4170,98 +4408,186 @@ nm.oninput=name;show();
               </div>
             </div>
 
-            <!-- Interactive Project Inquiry Form -->
+            <!-- Interactive Booking Calendar & Project Inquiry Tabs -->
             <div class="contact-form-wrap glass-card">
-              <!-- Hidden iframe to allow instant seamless POST submission without redirects or CORS blocks -->
-
-              <form id="project-inquiry-form" class="project-form" name="project-inquiry" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field">
-                <input type="hidden" name="form-name" value="project-inquiry">
-                <p hidden><input name="bot-field" tabindex="-1" autocomplete="off"></p>
-                <!-- FormSubmit Configuration Fields -->
-                <input type="hidden" name="subject" id="hidden_form_subject" value="⚡ New Project Inquiry — Growth Rocx">
-
-                <div class="form-row-2">
-                  <div class="form-group">
-                    <label for="input-name" class="form-label">Your Name *</label>
-                    <input type="text" id="input-name" name="Client Name" class="form-input" placeholder="e.g. Rahul Sharma" required>
-                  </div>
-                  <div class="form-group">
-                    <label for="input-business" class="form-label">Business Name</label>
-                    <input type="text" id="input-business" name="Business Name" class="form-input" placeholder="e.g. Sharma Interiors">
-                  </div>
-                </div>
-
-                <div class="form-row-2">
-                  <div class="form-group">
-                    <label for="input-phone" class="form-label">WhatsApp / Phone Number *</label>
-                    <input type="tel" id="input-phone" name="Phone Number" class="form-input" placeholder="+91 98765 43210" required>
-                  </div>
-                  <div class="form-group">
-                    <label for="input-email" class="form-label">Email Address *</label>
-                    <input type="email" id="input-email" name="email" class="form-input" placeholder="rahul@example.com" required>
-                  </div>
-                </div>
-
-                <div class="form-row-2">
-                  <div class="form-group">
-                    <label for="input-business-type" class="form-label">Business Type</label>
-                    <select id="input-business-type" name="Business Type" class="form-select">
-                      <option value="Interior Design / Architecture">Interior Design / Architecture</option>
-                      <option value="Hospital / Medical Clinic">Hospital / Medical Clinic</option>
-                      <option value="Restaurant / Hospitality">Restaurant / Hospitality</option>
-                      <option value="Jewellery / D2C Brand">Jewellery / D2C Brand</option>
-                      <option value="Technology / AI Startup">Technology / AI Startup</option>
-                      <option value="Professional Services">Professional Services</option>
-                      <option value="Computer Service / IT Hub">Computer Service / IT Hub</option>
-                      <option value="E-commerce Store">E-commerce Store</option>
-                      <option value="Other">Other Business</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="input-budget" class="form-label">Selected Package / Budget</label>
-                    <select id="input-budget" name="Selected Package" class="form-select">
-                      <option value="Business Plan (₹14,999)" selected>⭐ Business Plan (₹14,999 → ₹7,499 till 25 Nov)</option>
-                      <option value="Starter (₹7,999)">Starter Plan (₹7,999 → ₹3,999 till 25 Nov)</option>
-                      <option value="Custom (from ₹19,999)">Custom Plan (from ₹19,999 → ₹9,999 till 25 Nov)</option>
-                      <option value="Custom Scope">Custom Scope / Enterprise</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label for="input-details" class="form-label">Project Details & Goals *</label>
-                  <textarea id="input-details" name="Project Details" class="form-textarea" placeholder="Tell us about what you want to achieve with your new website..." required></textarea>
-                </div>
-
-                <button type="submit" id="form-submit-btn" class="btn btn-primary btn-lg" style="width: 100%;">
-                  <span>SUBMIT PROJECT BRIEF</span>
-                  <svg class="btn-icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              <div class="contact-tabs" role="tablist" aria-label="Contact options">
+                <button
+                  type="button"
+                  id="contact-tab-book"
+                  class="contact-tab-btn"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="contact-panel-book"
+                  tabindex="0"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  <span>Book a 15-Min Call</span>
                 </button>
-                <div style="font-size: var(--fs-xs); color: var(--text-subtle); text-align: center; margin-top: 0.25rem;">
-                  🔒 Sent securely to Growth Rocx
-                </div>
-              </form>
+                <button
+                  type="button"
+                  id="contact-tab-brief"
+                  class="contact-tab-btn"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="contact-panel-brief"
+                  tabindex="-1"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                  <span>Send Project Brief</span>
+                </button>
+              </div>
 
-              <!-- Success State Screen -->
-              <div id="form-success-container" class="form-success-state">
-                <div class="success-icon">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <!-- Tab Panel 1: Inline Calendar Booking (Default) -->
+              <div
+                id="contact-panel-book"
+                class="contact-tabpanel"
+                role="tabpanel"
+                aria-labelledby="contact-tab-book"
+                tabindex="-1"
+              >
+                <div class="booking-widget-shell">
+                  <div id="booking-loading" class="booking-loading" aria-live="polite">
+                    <div class="booking-spinner" aria-hidden="true"></div>
+                    <div style="font-family: var(--font-display); font-weight: 600; color: var(--text-primary);">Loading live availability...</div>
+                    <p style="font-size: var(--fs-xs); color: var(--text-muted); max-width: 320px;">
+                      Pick a 15-minute slot in your local time zone with Growth Rocx.
+                    </p>
+                  </div>
+
+                  <div id="booking-calendar-mount" class="booking-embed-mount" aria-label="15-minute discovery call scheduler"></div>
+
+                  <div id="booking-fallback" class="booking-fallback" role="status" aria-live="polite">
+                    <div class="booking-fallback-icon" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    </div>
+                    <h3 style="font-size: var(--fs-lg); text-transform: uppercase;">Calendar Embed Unavailable</h3>
+                    <p style="font-size: var(--fs-sm); color: var(--text-muted); max-width: 380px;">
+                      Your browser or network blocked the embedded scheduler. You can still book directly, send a written project brief, or message us on WhatsApp.
+                    </p>
+                    <div class="booking-fallback-actions">
+                      <a id="booking-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <span>Open Direct Booking Page</span>
+                        <svg class="btn-icon-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                      </a>
+                      <button type="button" id="booking-switch-brief-btn" class="btn btn-secondary">
+                        <span>Send Project Brief Instead</span>
+                      </button>
+                      <a href="https://wa.me/917975379678?text=Hi%20Growth%20Rocx%2C%20I%E2%80%99d%20like%20to%20book%20a%2015-minute%20discovery%20call%20about%20my%20website%20project." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                        <span>Message on WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
-                <h3 style="font-size: var(--fs-xl); text-transform: uppercase;">PROJECT BRIEF SUBMITTED</h3>
-                <p style="color: var(--text-muted); max-width: 440px;">
-                  Your project inquiry has been sent to <strong>Growth Rocx</strong>.
-                </p>
-                <div style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;">
-                  <a id="success-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%;">
-                    <span>Open 1-Tap WhatsApp to Confirm Directly</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
-                  </a>
-                  <a id="success-email-btn" href="#" class="btn btn-secondary" style="width: 100%;">
-                    <span>Open in Email App (Backup)</span>
-                  </a>
-                  <button type="button" id="reset-form-btn" style="background:transparent; border:none; color:var(--text-subtle); cursor:pointer; font-size:var(--fs-sm); margin-top:0.5rem; text-decoration:underline;">
-                    Submit another inquiry
+                <div class="booking-footer-hint">
+                  <span>Times automatically adjust to your local time zone.</span>
+                  <a id="booking-direct-link" href="#" target="_blank" rel="noopener noreferrer">Open scheduler in new tab ↗</a>
+                </div>
+              </div>
+
+              <!-- Tab Panel 2: Written Project Brief (Netlify Form) -->
+              <div
+                id="contact-panel-brief"
+                class="contact-tabpanel"
+                role="tabpanel"
+                aria-labelledby="contact-tab-brief"
+                tabindex="-1"
+                hidden
+              >
+                <!-- Hidden iframe to allow instant seamless POST submission without redirects or CORS blocks -->
+
+                <form id="project-inquiry-form" class="project-form" name="project-inquiry" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field">
+                  <input type="hidden" name="form-name" value="project-inquiry">
+                  <p hidden><input name="bot-field" tabindex="-1" autocomplete="off"></p>
+                  <!-- FormSubmit Configuration Fields -->
+                  <input type="hidden" name="subject" id="hidden_form_subject" value="⚡ New Project Inquiry — Growth Rocx">
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="input-name" class="form-label">Your Name *</label>
+                      <input type="text" id="input-name" name="Client Name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="input-business" class="form-label">Business Name</label>
+                      <input type="text" id="input-business" name="Business Name" class="form-input" placeholder="e.g. Sharma Interiors">
+                    </div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="input-phone" class="form-label">WhatsApp / Phone Number *</label>
+                      <input type="tel" id="input-phone" name="Phone Number" class="form-input" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="input-email" class="form-label">Email Address *</label>
+                      <input type="email" id="input-email" name="email" class="form-input" placeholder="rahul@example.com" required>
+                    </div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="input-business-type" class="form-label">Business Type</label>
+                      <select id="input-business-type" name="Business Type" class="form-select">
+                        <option value="Interior Design / Architecture">Interior Design / Architecture</option>
+                        <option value="Hospital / Medical Clinic">Hospital / Medical Clinic</option>
+                        <option value="Restaurant / Hospitality">Restaurant / Hospitality</option>
+                        <option value="Jewellery / D2C Brand">Jewellery / D2C Brand</option>
+                        <option value="Technology / AI Startup">Technology / AI Startup</option>
+                        <option value="Professional Services">Professional Services</option>
+                        <option value="Computer Service / IT Hub">Computer Service / IT Hub</option>
+                        <option value="E-commerce Store">E-commerce Store</option>
+                        <option value="Other">Other Business</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="input-budget" class="form-label">Selected Package / Budget</label>
+                      <select id="input-budget" name="Selected Package" class="form-select">
+                        <option value="Business Plan (₹14,999)" selected>⭐ Business Plan (₹14,999 → ₹7,499 till 25 Nov)</option>
+                        <option value="Starter (₹7,999)">Starter Plan (₹7,999 → ₹3,999 till 25 Nov)</option>
+                        <option value="Custom (from ₹19,999)">Custom Plan (from ₹19,999 → ₹9,999 till 25 Nov)</option>
+                        <option value="Custom Scope">Custom Scope / Enterprise</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-details" class="form-label">Project Details & Goals *</label>
+                    <textarea id="input-details" name="Project Details" class="form-textarea" placeholder="Tell us about what you want to achieve with your new website..." required></textarea>
+                  </div>
+
+                  <button type="submit" id="form-submit-btn" class="btn btn-primary btn-lg" style="width: 100%;">
+                    <span>SUBMIT PROJECT BRIEF</span>
+                    <svg class="btn-icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                   </button>
+                  <div style="font-size: var(--fs-xs); color: var(--text-subtle); text-align: center; margin-top: 0.25rem;">
+                    🔒 Sent securely to Growth Rocx
+                  </div>
+                </form>
+
+                <!-- Success State Screen -->
+                <div id="form-success-container" class="form-success-state">
+                  <div class="success-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <h3 style="font-size: var(--fs-xl); text-transform: uppercase;">PROJECT BRIEF SUBMITTED</h3>
+                  <p style="color: var(--text-muted); max-width: 440px;">
+                    Your project inquiry has been sent to <strong>Growth Rocx</strong>.
+                  </p>
+                  <div style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;">
+                    <button type="button" id="success-book-call-btn" class="btn btn-primary" data-booking-cta="form-success" style="width: 100%;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                      <span>Book a 15-Min Call</span>
+                    </button>
+                    <a id="success-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%;">
+                      <span>Open 1-Tap WhatsApp to Confirm Directly</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+                    </a>
+                    <a id="success-email-btn" href="#" class="btn btn-secondary" style="width: 100%;">
+                      <span>Open in Email App (Backup)</span>
+                    </a>
+                    <button type="button" id="reset-form-btn" style="background:transparent; border:none; color:var(--text-subtle); cursor:pointer; font-size:var(--fs-sm); margin-top:0.5rem; text-decoration:underline;">
+                      Submit another inquiry
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -5195,6 +5521,7 @@ nm.oninput=name;show();
     const tiltCards = document.querySelectorAll('.glass-card, .pricing-card, .value-card, .service-card, .problem-card, .mockup-3d-wrapper');
 
     tiltCards.forEach((card) => {
+      if (card.classList.contains('contact-form-wrap')) return;
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -5400,12 +5727,263 @@ ${details}`);
     });
   }
 
+  // 7. Inline Calendar Booking Tabs, Lazy-Loading & Direct Booking CTAs
+  // Single configurable scheduling URL — update here to change all booking links & embeds
+  const BOOKING_CALENDAR_URL = 'https://calendly.com/growth-rocx/15min';
+
+  function initBookingAndContactTabs() {
+    const contactSection = document.getElementById('contact');
+    const tabList = document.querySelector('.contact-tabs[role="tablist"]');
+    const bookTab = document.getElementById('contact-tab-book');
+    const briefTab = document.getElementById('contact-tab-brief');
+    const bookPanel = document.getElementById('contact-panel-book');
+    const briefPanel = document.getElementById('contact-panel-brief');
+    const mountEl = document.getElementById('booking-calendar-mount');
+    const loadingEl = document.getElementById('booking-loading');
+    const fallbackEl = document.getElementById('booking-fallback');
+    const fallbackLink = document.getElementById('booking-fallback-link');
+    const directLink = document.getElementById('booking-direct-link');
+    const switchBriefBtn = document.getElementById('booking-switch-brief-btn');
+    const bookingCtas = document.querySelectorAll('[data-booking-cta]');
+
+    if (!contactSection || !tabList || !bookTab || !briefTab || !bookPanel || !briefPanel) return;
+
+    // Populate external booking links from the single configurable URL
+    if (fallbackLink) fallbackLink.href = BOOKING_CALENDAR_URL;
+    if (directLink) directLink.href = BOOKING_CALENDAR_URL;
+
+    let calendarState = 'idle'; // 'idle' | 'loading' | 'loaded' | 'error'
+    let loadTimer = null;
+
+    function showCalendarFallback() {
+      calendarState = 'error';
+      if (loadTimer) {
+        clearTimeout(loadTimer);
+        loadTimer = null;
+      }
+      if (loadingEl) loadingEl.classList.add('hidden');
+      if (mountEl) mountEl.style.display = 'none';
+      if (fallbackEl) fallbackEl.classList.add('active');
+    }
+
+    function markCalendarReady() {
+      if (calendarState === 'error') return;
+      calendarState = 'loaded';
+      if (loadTimer) {
+        clearTimeout(loadTimer);
+        loadTimer = null;
+      }
+      if (loadingEl) loadingEl.classList.add('hidden');
+      if (fallbackEl) fallbackEl.classList.remove('active');
+      if (mountEl) mountEl.style.display = '';
+    }
+
+    function buildCalendlyEmbedUrl(baseUrl) {
+      try {
+        const u = new URL(baseUrl);
+        u.searchParams.set('hide_gdpr_banner', '1');
+        u.searchParams.set('background_color', '0d1016');
+        u.searchParams.set('text_color', 'f5f5f0');
+        u.searchParams.set('primary_color', '2563ff');
+        return u.toString();
+      } catch (_) {
+        return baseUrl;
+      }
+    }
+
+    function buildCalComEmbedUrl(baseUrl) {
+      try {
+        const u = new URL(baseUrl);
+        u.searchParams.set('embed', 'true');
+        u.searchParams.set('theme', 'dark');
+        return u.toString();
+      } catch (_) {
+        return baseUrl;
+      }
+    }
+
+    function isCalComUrl(urlStr) {
+      try {
+        const host = new URL(urlStr).hostname.toLowerCase();
+        return host === 'cal.com' || host.endsWith('.cal.com');
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function mountCalendlyWidget() {
+      if (!mountEl || !window.Calendly || typeof window.Calendly.initInlineWidget !== 'function') {
+        showCalendarFallback();
+        return;
+      }
+      try {
+        mountEl.innerHTML = '';
+        window.Calendly.initInlineWidget({
+          url: buildCalendlyEmbedUrl(BOOKING_CALENDAR_URL),
+          parentElement: mountEl,
+          prefill: {},
+          utm: {}
+        });
+        const iframe = mountEl.querySelector('iframe');
+        if (iframe) {
+          iframe.setAttribute('title', 'Book a 15-minute discovery call with Growth Rocx');
+          iframe.addEventListener('load', markCalendarReady, { once: true });
+          iframe.addEventListener('error', showCalendarFallback, { once: true });
+        } else {
+          showCalendarFallback();
+        }
+      } catch (_) {
+        showCalendarFallback();
+      }
+    }
+
+    function loadCalendarWidget() {
+      if (calendarState !== 'idle' || !mountEl) return;
+      calendarState = 'loading';
+
+      // Safety timeout if third-party domain is silently dropped or hangs
+      loadTimer = setTimeout(() => {
+        if (calendarState === 'loading') {
+          showCalendarFallback();
+        }
+      }, 8000);
+
+      if (isCalComUrl(BOOKING_CALENDAR_URL)) {
+        const iframe = document.createElement('iframe');
+        iframe.src = buildCalComEmbedUrl(BOOKING_CALENDAR_URL);
+        iframe.title = 'Book a 15-minute discovery call with Growth Rocx';
+        iframe.loading = 'lazy';
+        iframe.setAttribute('allow', 'payment');
+        iframe.addEventListener('load', markCalendarReady, { once: true });
+        iframe.addEventListener('error', showCalendarFallback, { once: true });
+        mountEl.innerHTML = '';
+        mountEl.appendChild(iframe);
+        return;
+      }
+
+      // Listen for Calendly postMessage readiness events
+      window.addEventListener('message', (event) => {
+        if (event.origin && event.origin.indexOf('calendly.com') !== -1 && event.data && typeof event.data.event === 'string' && event.data.event.indexOf('calendly.') === 0) {
+          markCalendarReady();
+        }
+      });
+
+      if (window.Calendly && typeof window.Calendly.initInlineWidget === 'function') {
+        mountCalendlyWidget();
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = 'https://assets.calendly.com/assets/external/widget.js';
+      script.async = true;
+      script.onload = () => {
+        mountCalendlyWidget();
+      };
+      script.onerror = () => {
+        showCalendarFallback();
+      };
+      document.head.appendChild(script);
+    }
+
+    const tabs = [
+      { name: 'book', tab: bookTab, panel: bookPanel },
+      { name: 'brief', tab: briefTab, panel: briefPanel }
+    ];
+
+    function activateTab(tabName, options) {
+      const opts = options || {};
+      let activeEntry = tabs[0];
+      tabs.forEach((entry) => {
+        const isActive = entry.name === tabName;
+        entry.tab.setAttribute('aria-selected', String(isActive));
+        entry.tab.setAttribute('tabindex', isActive ? '0' : '-1');
+        entry.panel.hidden = !isActive;
+        if (isActive) activeEntry = entry;
+      });
+
+      if (tabName === 'book') {
+        loadCalendarWidget();
+      }
+
+      if (opts.focusTab) {
+        activeEntry.tab.focus();
+      } else if (opts.focusPanel) {
+        activeEntry.panel.focus({ preventScroll: true });
+      }
+    }
+
+    tabs.forEach((entry) => {
+      entry.tab.addEventListener('click', () => {
+        activateTab(entry.name);
+      });
+    });
+
+    tabList.addEventListener('keydown', (e) => {
+      const currentIdx = tabs.findIndex((entry) => entry.tab === document.activeElement);
+      if (currentIdx === -1) return;
+
+      let nextIdx = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        nextIdx = (currentIdx + 1) % tabs.length;
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        nextIdx = (currentIdx - 1 + tabs.length) % tabs.length;
+      } else if (e.key === 'Home') {
+        nextIdx = 0;
+      } else if (e.key === 'End') {
+        nextIdx = tabs.length - 1;
+      }
+
+      if (nextIdx !== null) {
+        e.preventDefault();
+        activateTab(tabs[nextIdx].name, { focusTab: true });
+      }
+    });
+
+    if (switchBriefBtn) {
+      switchBriefBtn.addEventListener('click', () => {
+        activateTab('brief', { focusPanel: true });
+      });
+    }
+
+    bookingCtas.forEach((cta) => {
+      cta.addEventListener('click', (e) => {
+        e.preventDefault();
+        const mobileOverlay = document.querySelector('.mobile-menu-overlay');
+        if (mobileOverlay && mobileOverlay.classList.contains('open')) {
+          mobileOverlay.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+        activateTab('book', { focusPanel: false });
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        contactSection.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        bookPanel.focus({ preventScroll: true });
+      });
+    });
+
+    // Lazy-load calendar when #contact approaches the viewport
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            loadCalendarWidget();
+            obs.disconnect();
+            break;
+          }
+        }
+      }, { rootMargin: '250px 0px' });
+      observer.observe(contactSection);
+    } else {
+      loadCalendarWidget();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initCustomCursor();
     init3DTilt();
     initFAQAccordion();
     initMobileMenu();
     initContactForm();
+    initBookingAndContactTabs();
     initModals();
   });
 })();
