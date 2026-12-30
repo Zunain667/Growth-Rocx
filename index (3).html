@@ -1787,6 +1787,70 @@ a {
   box-shadow: 0 0 0 3px rgba(37, 99, 255, 0.2);
 }
 
+.form-input:focus-visible, .form-select:focus-visible, .form-textarea:focus-visible {
+  outline: 2px solid #5b8cff;
+  outline-offset: 2px;
+}
+
+.package-summary-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(37, 99, 255, 0.08);
+  border: 1px solid rgba(37, 99, 255, 0.28);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.package-summary-note strong {
+  color: var(--text-primary);
+}
+
+.package-summary-deposit {
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.pricing-price-was {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text-subtle);
+  text-decoration: line-through;
+  margin-right: 0.5rem;
+}
+
+.pricing-promo-badge {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 106, 33, 0.16);
+  border: 1px solid rgba(255, 106, 33, 0.45);
+  color: #ffb088;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.success-deposit-note {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin: -0.25rem 0 0.25rem;
+  line-height: 1.45;
+}
+
+#success-deposit-btn[hidden],
+#success-deposit-note[hidden] {
+  display: none !important;
+}
+
 .form-textarea {
   resize: vertical;
   min-height: 110px;
@@ -3903,7 +3967,7 @@ nm.oninput=name;show();
             </h2>
           </div>
 
-          <div class="pricing-grid"><div class="pricing-card glass-card "><div><div class="pricing-header"><span class="pricing-tier" style="color:currentColor">STARTER</span><div class="pricing-price"><span class="price-now">₹7,999</span></div><p style="font-size:var(--fs-sm);">For local businesses getting a professional online presence.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Up to 4 pages</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Mobile-responsive design</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Contact &amp; WhatsApp integration</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Basic SEO setup</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> 2 revision rounds</li></ul></div><a href="https://wa.me/917975379678?text=Hi%20Growth%20Rocx%2C%20I%27d%20like%20the%20Starter%20package%20(November%20Offer)." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">Select Starter</a></div><div class="pricing-card glass-card popular"><div class="popular-badge"><span>★ MOST POPULAR</span></div><div><div class="pricing-header"><span class="pricing-tier" style="color:var(--accent-blue)">BUSINESS</span><div class="pricing-price"><span class="price-now">₹14,999</span></div><p style="font-size:var(--fs-sm);">For established businesses that want a custom, lead-focused site.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Up to 7 pages</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom design &amp; interactions</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Local SEO foundations</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Lead-generation-focused structure</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> 4 revision rounds</li></ul></div><a href="https://wa.me/917975379678?text=Hi%20Growth%20Rocx%2C%20I%27d%20like%20the%20Business%20package%20(November%20Offer)." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">Select Business</a></div><div class="pricing-card glass-card "><div><div class="pricing-header"><span class="pricing-tier" style="color:var(--accent-orange)">CUSTOM</span><div class="pricing-price"><span class="price-now">₹19,999+</span></div><p style="font-size:var(--fs-sm);">Starting from — e-commerce, booking, larger or custom requirements.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Scope agreed with you</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> E-commerce or booking functionality</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Larger websites</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Advanced features on request</li></ul></div><a href="https://wa.me/917975379678?text=Hi%20Growth%20Rocx%2C%20I%27d%20like%20the%20Custom%20package%20(November%20Offer)." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">Request a Custom Quote</a></div></div></div>
+          <div class="pricing-grid"><div class="pricing-card glass-card " data-package-id="starter"><div><div class="pricing-header"><span class="pricing-tier" style="color:currentColor">STARTER</span><div class="pricing-price"><span class="price-now">₹7,999</span></div><p style="font-size:var(--fs-sm);">For local businesses getting a professional online presence.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Up to 4 pages</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Mobile-responsive design</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Contact &amp; WhatsApp integration</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Basic SEO setup</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> 2 revision rounds</li></ul></div><a href="#contact" data-select-package="starter" class="btn btn-secondary" style="width:100%;">Select Starter</a></div><div class="pricing-card glass-card popular" data-package-id="business"><div class="popular-badge"><span>★ MOST POPULAR</span></div><div><div class="pricing-header"><span class="pricing-tier" style="color:var(--accent-blue)">BUSINESS</span><div class="pricing-price"><span class="price-now">₹14,999</span></div><p style="font-size:var(--fs-sm);">For established businesses that want a custom, lead-focused site.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Up to 7 pages</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom design &amp; interactions</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Local SEO foundations</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Lead-generation-focused structure</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> 4 revision rounds</li></ul></div><a href="#contact" data-select-package="business" class="btn btn-primary" style="width:100%;">Select Business</a></div><div class="pricing-card glass-card " data-package-id="custom"><div><div class="pricing-header"><span class="pricing-tier" style="color:var(--accent-orange)">CUSTOM</span><div class="pricing-price"><span class="price-now">₹19,999+</span></div><p style="font-size:var(--fs-sm);">Starting from — e-commerce, booking, larger or custom requirements.</p></div><ul class="pricing-features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong style="color:#FFF;">Scope agreed with you</strong></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> E-commerce or booking functionality</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Larger websites</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Advanced features on request</li></ul></div><a href="#contact" data-select-package="custom" class="btn btn-secondary" style="width:100%;">Request a Custom Quote</a></div></div></div>
       </section>
 
       <!-- ==========================================================================
@@ -4220,12 +4284,17 @@ nm.oninput=name;show();
                   <div class="form-group">
                     <label for="input-budget" class="form-label">Selected Package / Budget</label>
                     <select id="input-budget" name="Selected Package" class="form-select">
-                      <option value="Business Plan (₹14,999)" selected>⭐ Business Plan (₹14,999 → ₹7,499 till 25 Nov)</option>
-                      <option value="Starter (₹7,999)">Starter Plan (₹7,999 → ₹3,999 till 25 Nov)</option>
-                      <option value="Custom (from ₹19,999)">Custom Plan (from ₹19,999 → ₹9,999 till 25 Nov)</option>
-                      <option value="Custom Scope">Custom Scope / Enterprise</option>
+                      <option value="Business Plan (₹14,999)" data-package-id="business" selected>Business Plan (₹14,999)</option>
+                      <option value="Starter Plan (₹7,999)" data-package-id="starter">Starter Plan (₹7,999)</option>
+                      <option value="Custom Plan (from ₹19,999+)" data-package-id="custom">Custom Plan (from ₹19,999+)</option>
+                      <option value="Custom Scope" data-package-id="custom-scope">Custom Scope / Enterprise</option>
                     </select>
                   </div>
+                </div>
+
+                <div id="selected-package-summary" class="package-summary-note" aria-live="polite">
+                  <span><strong>Business Plan</strong> — Full rate ₹14,999</span>
+                  <span class="package-summary-deposit">50% deposit: ₹7,499 to initiate sprint</span>
                 </div>
 
                 <div class="form-group">
@@ -4252,6 +4321,11 @@ nm.oninput=name;show();
                   Your project inquiry has been sent to <strong>Growth Rocx</strong>.
                 </p>
                 <div style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;">
+                  <a id="success-deposit-btn" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;" hidden>
+                    <span>Pay 50% Deposit</span>
+                    <svg class="btn-icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </a>
+                  <p id="success-deposit-note" class="success-deposit-note" hidden></p>
                   <a id="success-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%;">
                     <span>Open 1-Tap WhatsApp to Confirm Directly</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
@@ -5264,13 +5338,341 @@ nm.oninput=name;show();
     });
   }
 
-  // 5. Contact Form Validation & Dual-Engine Real-Time Transmission
+  // 5. Shared Package Catalog, Pricing Sync & Contact Form Flow
+  // Configure hosted Razorpay (rzp.io / pages.razorpay.com / razorpay.me) or Stripe (buy.stripe.com)
+  // Payment Links on Starter/Business tiers. Never store API keys or secrets here.
+  const PACKAGE_CATALOG = {
+    currency: '₹',
+    // Optional promo configuration with explicit ISO 8601 expiry date (auto-hides once expired).
+    // Example: { label: 'Launch Offer', expiresAt: '2026-12-31T23:59:59+05:30', discountPercent: 15 }
+    promo: null,
+    packages: [
+      {
+        id: 'business',
+        tierLabel: 'BUSINESS',
+        name: 'Business Plan',
+        fullPrice: 14999,
+        depositAmount: 7499,
+        isStartingFrom: false,
+        supportsDeposit: true,
+        showInPricingGrid: true,
+        defaultSelected: true,
+        paymentUrl: ''
+      },
+      {
+        id: 'starter',
+        tierLabel: 'STARTER',
+        name: 'Starter Plan',
+        fullPrice: 7999,
+        depositAmount: 3999,
+        isStartingFrom: false,
+        supportsDeposit: true,
+        showInPricingGrid: true,
+        defaultSelected: false,
+        paymentUrl: ''
+      },
+      {
+        id: 'custom',
+        tierLabel: 'CUSTOM',
+        name: 'Custom Plan',
+        fullPrice: 19999,
+        depositAmount: null,
+        isStartingFrom: true,
+        supportsDeposit: false,
+        showInPricingGrid: true,
+        defaultSelected: false,
+        paymentUrl: ''
+      },
+      {
+        id: 'custom-scope',
+        tierLabel: 'CUSTOM SCOPE',
+        name: 'Custom Scope / Enterprise',
+        fullPrice: null,
+        depositAmount: null,
+        isStartingFrom: false,
+        supportsDeposit: false,
+        showInPricingGrid: false,
+        defaultSelected: false,
+        paymentUrl: ''
+      }
+    ]
+  };
+
+  const ALLOWED_PAYMENT_HOSTS = new Set([
+    'buy.stripe.com',
+    'rzp.io',
+    'pages.razorpay.com',
+    'razorpay.me'
+  ]);
+
+  function formatInr(amount) {
+    return `${PACKAGE_CATALOG.currency}${Number(amount).toLocaleString('en-IN')}`;
+  }
+
+  function isValidHostedPaymentUrl(url) {
+    if (typeof url !== 'string' || !url.trim()) return false;
+    try {
+      const parsed = new URL(url.trim());
+      return parsed.protocol === 'https:' && ALLOWED_PAYMENT_HOSTS.has(parsed.hostname.toLowerCase());
+    } catch {
+      return false;
+    }
+  }
+
+  function getActivePromo(catalog = PACKAGE_CATALOG, now = new Date()) {
+    const promo = catalog && catalog.promo;
+    if (!promo || typeof promo !== 'object' || !promo.expiresAt) return null;
+    const expiryMs = Date.parse(promo.expiresAt);
+    if (Number.isNaN(expiryMs) || now.getTime() >= expiryMs) return null;
+    const discountPercent = Number(promo.discountPercent);
+    if (!Number.isFinite(discountPercent) || discountPercent <= 0 || discountPercent >= 100) return null;
+    return {
+      label: typeof promo.label === 'string' && promo.label.trim() ? promo.label.trim() : 'Limited Offer',
+      expiresAt: promo.expiresAt,
+      discountPercent
+    };
+  }
+
+  function getEffectiveTierPricing(tier, catalog = PACKAGE_CATALOG, now = new Date()) {
+    const activePromo = getActivePromo(catalog, now);
+    if (tier.fullPrice == null) {
+      return {
+        fullPrice: null,
+        effectivePrice: null,
+        depositAmount: null,
+        priceDisplay: '',
+        optionValue: 'Custom Scope',
+        optionLabel: tier.name,
+        promo: null
+      };
+    }
+
+    const effectivePrice = activePromo
+      ? Math.round(tier.fullPrice * (1 - activePromo.discountPercent / 100))
+      : tier.fullPrice;
+    const depositAmount = tier.supportsDeposit
+      ? (activePromo ? Math.floor(effectivePrice / 2) : tier.depositAmount)
+      : null;
+    const baseDisplay = `${formatInr(effectivePrice)}${tier.isStartingFrom ? '+' : ''}`;
+    const optionPricePart = tier.isStartingFrom ? `from ${baseDisplay}` : baseDisplay;
+    const optionValue = `${tier.name} (${optionPricePart})`;
+    const optionLabel = activePromo
+      ? `${tier.name} (${optionPricePart} — ${activePromo.label})`
+      : optionValue;
+
+    return {
+      fullPrice: tier.fullPrice,
+      effectivePrice,
+      depositAmount,
+      priceDisplay: baseDisplay,
+      fullPriceDisplay: `${formatInr(tier.fullPrice)}${tier.isStartingFrom ? '+' : ''}`,
+      optionValue,
+      optionLabel,
+      promo: activePromo
+    };
+  }
+
+  function getTierById(id) {
+    return PACKAGE_CATALOG.packages.find((pkg) => pkg.id === id) || null;
+  }
+
+  function getSelectedTierFromSelect(budgetSelect) {
+    if (!budgetSelect) return getTierById('business');
+    const selectedOpt = budgetSelect.options[budgetSelect.selectedIndex];
+    const pkgId = selectedOpt ? selectedOpt.getAttribute('data-package-id') : null;
+    if (pkgId) return getTierById(pkgId);
+    const val = (budgetSelect.value || '').toLowerCase();
+    if (val.includes('starter')) return getTierById('starter');
+    if (val.includes('business')) return getTierById('business');
+    if (val.includes('custom scope')) return getTierById('custom-scope');
+    if (val.includes('custom')) return getTierById('custom');
+    return getTierById('business');
+  }
+
+  function updateSelectedPackageSummary() {
+    const budgetSelect = document.getElementById('input-budget');
+    const summaryEl = document.getElementById('selected-package-summary');
+    if (!budgetSelect || !summaryEl) return;
+
+    const tier = getSelectedTierFromSelect(budgetSelect);
+    if (!tier) return;
+    const pricing = getEffectiveTierPricing(tier);
+
+    if (tier.supportsDeposit && pricing.depositAmount != null) {
+      summaryEl.innerHTML = `<span><strong>${tier.name}</strong> — Full rate ${pricing.priceDisplay}</span><span class="package-summary-deposit">50% deposit: ${formatInr(pricing.depositAmount)} to initiate sprint</span>`;
+    } else if (tier.isStartingFrom && pricing.priceDisplay) {
+      summaryEl.innerHTML = `<span><strong>${tier.name}</strong> — Starting from ${pricing.priceDisplay}</span><span>Scope &amp; milestone quote agreed after brief review</span>`;
+    } else {
+      summaryEl.innerHTML = `<span><strong>${tier.name}</strong></span><span>Custom scope &amp; quote agreed after brief review</span>`;
+    }
+  }
+
+  function syncPricingCatalog(now = new Date()) {
+    const activePromo = getActivePromo(PACKAGE_CATALOG, now);
+
+    // 1. Synchronize #pricing card prices from shared catalog
+    PACKAGE_CATALOG.packages.forEach((tier) => {
+      if (!tier.showInPricingGrid) return;
+      const card = document.querySelector(`#pricing .pricing-card[data-package-id="${tier.id}"]`);
+      if (!card) return;
+      const pricing = getEffectiveTierPricing(tier, PACKAGE_CATALOG, now);
+      const priceContainer = card.querySelector('.pricing-price');
+      if (priceContainer) {
+        if (activePromo) {
+          priceContainer.innerHTML = `<span class="pricing-price-was">${pricing.fullPriceDisplay}</span><span class="price-now">${pricing.priceDisplay}</span>`;
+        } else {
+          priceContainer.innerHTML = `<span class="price-now">${pricing.priceDisplay}</span>`;
+        }
+      }
+      const header = card.querySelector('.pricing-header');
+      if (header) {
+        let promoBadge = header.querySelector('.pricing-promo-badge');
+        if (activePromo) {
+          if (!promoBadge) {
+            promoBadge = document.createElement('span');
+            promoBadge.className = 'pricing-promo-badge';
+            header.appendChild(promoBadge);
+          }
+          promoBadge.textContent = `${activePromo.label} (${activePromo.discountPercent}% OFF)`;
+        } else if (promoBadge) {
+          promoBadge.remove();
+        }
+      }
+    });
+
+    // 2. Synchronize #input-budget options from shared catalog
+    const budgetSelect = document.getElementById('input-budget');
+    if (budgetSelect) {
+      const previouslySelectedTier = getSelectedTierFromSelect(budgetSelect);
+      const targetTierId = previouslySelectedTier ? previouslySelectedTier.id : 'business';
+      budgetSelect.innerHTML = '';
+
+      PACKAGE_CATALOG.packages.forEach((tier) => {
+        const pricing = getEffectiveTierPricing(tier, PACKAGE_CATALOG, now);
+        const opt = document.createElement('option');
+        opt.value = pricing.optionValue;
+        opt.textContent = pricing.optionLabel;
+        opt.setAttribute('data-package-id', tier.id);
+        opt.defaultSelected = Boolean(tier.defaultSelected);
+        if (tier.id === targetTierId) {
+          opt.selected = true;
+        }
+        budgetSelect.appendChild(opt);
+      });
+    }
+
+    // 3. Synchronize selected-package summary note
+    updateSelectedPackageSummary();
+  }
+
+  function selectPackageAndScrollToContact(packageId) {
+    const budgetSelect = document.getElementById('input-budget');
+    const contactSection = document.getElementById('contact');
+    const nameInput = document.getElementById('input-name');
+    const form = document.getElementById('project-inquiry-form');
+    const successState = document.getElementById('form-success-container');
+
+    if (form && successState && successState.classList.contains('active')) {
+      form.style.display = 'flex';
+      successState.classList.remove('active');
+    }
+
+    if (budgetSelect) {
+      const matchingOption = Array.from(budgetSelect.options).find(
+        (opt) => opt.getAttribute('data-package-id') === packageId
+      );
+      if (matchingOption) {
+        budgetSelect.value = matchingOption.value;
+        budgetSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    if (contactSection) {
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      contactSection.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+
+    if (nameInput) {
+      nameInput.focus({ preventScroll: true });
+    }
+  }
+
+  function initPricingCatalog() {
+    syncPricingCatalog();
+
+    const budgetSelect = document.getElementById('input-budget');
+    if (budgetSelect) {
+      budgetSelect.addEventListener('change', updateSelectedPackageSummary);
+    }
+
+    document.querySelectorAll('#pricing [data-select-package]').forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        const packageId = trigger.getAttribute('data-select-package');
+        if (packageId) {
+          selectPackageAndScrollToContact(packageId);
+        }
+      });
+    });
+
+    window.GrowthRocxPricing = {
+      catalog: PACKAGE_CATALOG,
+      syncPricingCatalog,
+      isValidHostedPaymentUrl,
+      getActivePromo,
+      getEffectiveTierPricing
+    };
+  }
+
   function initContactForm() {
     const form = document.getElementById('project-inquiry-form');
     const successState = document.getElementById('form-success-container');
     const submitBtn = document.getElementById('form-submit-btn');
     const resetBtn = document.getElementById('reset-form-btn');
+    const depositBtn = document.getElementById('success-deposit-btn');
+    const depositNote = document.getElementById('success-deposit-note');
     if (!form || !successState) return;
+
+    function hideDepositAction() {
+      if (depositBtn) {
+        depositBtn.hidden = true;
+        depositBtn.removeAttribute('href');
+      }
+      if (depositNote) {
+        depositNote.hidden = true;
+        depositNote.textContent = '';
+      }
+    }
+
+    function updateSuccessDepositAction(tier) {
+      if (!tier || !tier.supportsDeposit || !isValidHostedPaymentUrl(tier.paymentUrl)) {
+        hideDepositAction();
+        return;
+      }
+
+      const pricing = getEffectiveTierPricing(tier);
+      if (pricing.depositAmount == null) {
+        hideDepositAction();
+        return;
+      }
+
+      const depositFormatted = formatInr(pricing.depositAmount);
+      if (depositBtn) {
+        depositBtn.href = tier.paymentUrl.trim();
+        const labelSpan = depositBtn.querySelector('span');
+        if (labelSpan) {
+          labelSpan.textContent = `Pay 50% Deposit (${depositFormatted}) — Start Design Sprint`;
+        }
+        depositBtn.hidden = false;
+      }
+      if (depositNote) {
+        depositNote.textContent = `${tier.name} (${pricing.priceDisplay}): Pay the ${depositFormatted} deposit now via secure hosted checkout, or confirm with us on WhatsApp or email below.`;
+        depositNote.hidden = false;
+      }
+    }
 
     form.addEventListener('submit', function (e) {
       const nameInput = form.querySelector('#input-name');
@@ -5287,7 +5689,8 @@ nm.oninput=name;show();
       const phone = (phoneInput ? phoneInput.value : '').trim();
       const email = (emailInput ? emailInput.value : '').trim();
       const businessType = businessTypeSelect ? businessTypeSelect.value : 'General';
-      const budget = budgetSelect ? budgetSelect.value : 'Standard Plan (₹14,999)';
+      const selectedTier = getSelectedTierFromSelect(budgetSelect);
+      const budget = budgetSelect ? budgetSelect.value : 'Business Plan (₹14,999)';
       const details = (detailsInput ? detailsInput.value : '').trim();
 
       if (!name || !phone || !email || !details) {
@@ -5309,18 +5712,18 @@ nm.oninput=name;show();
         submitBtn.style.opacity = '0.7';
       }
 
-      // 1. Build instant WhatsApp message link
-      const whatsappMsg = `Hi Growth Rocx, I'm interested in building a website for my business.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Business:* ${encodeURIComponent(business || 'N/A')}%0A*Type:* ${encodeURIComponent(businessType)}%0A*Selected Plan / Budget:* ${encodeURIComponent(budget)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Email:* ${encodeURIComponent(email)}%0A*Details:* ${encodeURIComponent(details)}`;
+      // 1. Build clean, non-promotional WhatsApp confirmation link
+      const whatsappMsg = `Hi Growth Rocx, I just submitted my project brief.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Business:* ${encodeURIComponent(business || 'N/A')}%0A*Type:* ${encodeURIComponent(businessType)}%0A*Selected Package:* ${encodeURIComponent(budget)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Email:* ${encodeURIComponent(email)}%0A*Details:* ${encodeURIComponent(details)}`;
       const whatsappUrl = `https://wa.me/917975379678?text=${whatsappMsg}`;
 
-      // 2. Build mailto backup link
+      // 2. Build clean, non-promotional mailto backup link
       const mailtoSubject = encodeURIComponent(`New Project Inquiry: ${name} (${business || 'Website Build'})`);
       const mailtoBody = encodeURIComponent(`Client Name: ${name}
 Business: ${business || 'N/A'}
 Phone/WhatsApp: ${phone}
 Email: ${email}
 Business Type: ${businessType}
-Selected Plan: ${budget}
+Selected Package: ${budget}
 
 Project Details:
 ${details}`);
@@ -5335,6 +5738,7 @@ ${details}`);
         if (!res.ok) throw new Error(res.status);
         form.style.display = 'none';
         successState.classList.add('active');
+        updateSuccessDepositAction(selectedTier);
         const waBtn = document.getElementById('success-whatsapp-btn');
         if (waBtn) waBtn.href = whatsappUrl;
         const emailBtn = document.getElementById('success-email-btn');
@@ -5348,6 +5752,8 @@ ${details}`);
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         form.reset();
+        updateSelectedPackageSummary();
+        hideDepositAction();
         form.style.display = 'flex';
         successState.classList.remove('active');
         if (submitBtn) {
@@ -5405,6 +5811,7 @@ ${details}`);
     init3DTilt();
     initFAQAccordion();
     initMobileMenu();
+    initPricingCatalog();
     initContactForm();
     initModals();
   });
